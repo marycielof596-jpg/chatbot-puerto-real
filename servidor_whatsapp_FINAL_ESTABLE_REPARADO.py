@@ -379,16 +379,11 @@ def guardar_cliente_google_sheets(
             "resumen": resumen,
         }
 
-        respuesta = requests.post(
-            GOOGLE_SHEETS_URL,
-            json=datos,
-            timeout=(5, 15),
+        respuesta = solicitudes.publicación(
+            URL_DE_GOOGLE_SHEETS,
+            json=json_datos,
+            tiempo_de_espera=(5,15)
         )
-
-        print("GOOGLE SHEETS STATUS:", respuesta.status_code, flush=True)
-        print("GOOGLE SHEETS RESPUESTA:", respuesta.text, flush=True)
-
-        return respuesta.status_code == 200
 
     except Exception as error:
         print("ERROR GUARDANDO EN GOOGLE SHEETS:", error, flush=True)
